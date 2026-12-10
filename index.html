@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thúi & Quế</title>
+<meta name="claude:search" content="Trang web cá nhân màu hồng dễ thương cho một cặp đôi, có emoji hoạt hình bay liên tục. Đi qua từng chặng kỷ niệm, trả lời câu đố trắc nghiệm và gõ đáp án để mở khóa lời nhắn, về đích nhận thư và phiếu quà tặng. Giống love quiz hay couple game.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFE3EE;--card:#FFF8FB;--ink:#5A2340;--soft:#A0587C;--rose:#FF5C9A;--red:#E8173E;--line:#FFB8D2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2B1221;--card:#3D1A30;--ink:#FFE3EE;--soft:#F2A7C6;--line:#6E3356;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2B1221;--card:#3D1A30;--ink:#FFE3EE;--soft:#F2A7C6;--line:#6E3356;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);background-image:radial-gradient(var(--line) 2px,transparent 2px);background-size:26px 26px;color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;line-height:1.15;margin:0}
+.fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.fx span{position:absolute;bottom:-60px;animation:fly linear infinite}
+.fx span i{display:inline-block;font-style:normal;animation:wig 1.6s ease-in-out infinite alternate}
+@keyframes fly{to{transform:translateY(-115vh) rotate(25deg)}}
+@keyframes wig{from{transform:rotate(-14deg) scale(.9)}to{transform:rotate(14deg) scale(1.1)}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.fx span,.fx span i,.bob{animation:none!important}.fx{display:none}}
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:24px 18px 48px}
+button{font:inherit;cursor:pointer;border:0;border-radius:99px;padding:12px 20px;background:var(--rose);color:#fff;font-weight:600;box-shadow:0 4px 0 var(--red)}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--red)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.ghost{background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.hero{text-align:center;padding:36px 0 24px}
+.bob{display:inline-block;font-size:3.4rem;animation:bob 2s ease-in-out infinite}
+.hero h1{font-size:clamp(2.8rem,12vw,4.2rem);font-weight:800;color:var(--rose);text-shadow:3px 3px 0 var(--card),5px 5px 0 var(--line)}
+.hero p{color:var(--soft);margin:6px 0}
+.days{font-family:"Baloo 2",sans-serif;font-size:1.25rem;background:var(--card);display:inline-block;padding:6px 18px;border-radius:99px;margin:12px 0 22px!important;color:var(--ink)!important}
+.bar{display:flex;align-items:center;gap:10px;margin:8px 0 24px;font-weight:600}
+.meter{flex:1;height:14px;background:var(--card);border:2px solid var(--line);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--rose);transition:width .4s}
+.sec{font-family:"Baloo 2",sans-serif;color:var(--soft);margin:18px 0 8px 34px}
+.path{position:relative;padding-left:34px}
+.path:before{content:"";position:absolute;left:14px;top:10px;bottom:10px;border-left:4px dotted var(--rose)}
+.stop{position:relative;display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);color:var(--ink);margin:0 0 14px;padding:12px 16px;border-radius:22px;box-shadow:0 4px 0 var(--line)}
+.stop .ic{font-size:1.6rem}
+.stop small{display:block;color:var(--soft);font-weight:400}
+.stop:before{content:"♡";position:absolute;left:-31px;color:var(--rose);background:var(--bg);font-size:18px;line-height:1}
+.stop.done:before{content:"♥"}.stop.now{box-shadow:0 4px 0 var(--rose)}
+.stop[disabled]{opacity:.5;cursor:not-allowed}
+.modal{position:fixed;inset:0;background:rgba(90,35,64,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.modal.open{display:flex}
+.sheet{background:var(--card);width:100%;max-width:560px;max-height:92%;overflow:auto;border-radius:28px 28px 0 0;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px));animation:up .35s cubic-bezier(.3,1.5,.6,1)}
+@keyframes up{from{transform:translateY(60px)}}
+.sheet h2{font-size:1.6rem;margin-bottom:10px;color:var(--rose)}
+.opts{display:grid;gap:10px;margin:16px 0}
+.opts button{background:var(--bg);color:var(--ink);text-align:left;box-shadow:0 3px 0 var(--line)}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+input{width:100%;font:inherit;padding:12px 16px;border-radius:99px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin:14px 0}
+.msg{min-height:1.6em;color:var(--red);font-weight:600;margin:6px 0}
+.memo{background:var(--bg);border-radius:20px;padding:16px;margin:12px 0}
+.ph{font-size:3rem;text-align:center}
+.letter{background:var(--card);border-radius:22px;padding:22px;white-space:pre-line;margin:18px 0}
+.vouchers{display:grid;gap:12px}
+.v{background:var(--card);color:var(--ink);border:2px dashed var(--rose);text-align:left;border-radius:18px;box-shadow:none}
+.v.used{opacity:.5;text-decoration:line-through}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="fx" id="fx"></div>
+<div class="wrap">
+  <section id="start" class="hero">
+    <span class="bob">🎀</span>
+    <h1>Thúi & Quế</h1>
+    <p>Thế giới nhỏ của Quế Anh & Thành Vinh</p>
+    <p class="days" id="days"></p><br>
+    <button id="go">Bắt đầu hành trình 💕</button>
+  </section>
+  <section id="map" class="hide">
+    <h2>Chọn chặng tiếp theo nha anh 🍓</h2>
+    <div class="bar">💗<div class="meter"><i id="lp"></i></div><span id="lpn"></span></div>
+    <div id="path"></div>
+    <button class="ghost" id="reset">Chơi lại từ đầu</button>
+  </section>
+  <section id="end" class="hide">
+    <h2 style="font-size:2.2rem;color:var(--rose)">Về đích rồi! 🎉</h2>
+    <p id="score"></p>
+    <div class="letter" id="letter"></div>
+    <h3>Phiếu quà tặng của anh 🎟️</h3>
+    <p style="color:var(--soft)">Bấm vào phiếu khi muốn dùng.</p>
+    <div class="vouchers" id="vouchers"></div>
+    <p><button class="ghost" id="back">Xem lại các kỷ niệm</button></p>
+  </section>
+</div>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<script>
+const CONFIG={
+startDate:"2026-09-03",
+stops:[
+{part:"Phần 1 · Trắc nghiệm",name:"Lần đầu gặp",icon:"🎓",type:"choice",q:"Tụi mình gặp nhau lần đầu ở đâu?",options:["Lễ tốt nghiệp của anh","Buổi sinh hoạt CLB","Quán cà phê gần trường","Thư viện"],answer:0,memory:"Hôm đó em đi dự lễ tốt nghiệp của các anh chị trong CLB rồi gặp anh. Nhưng thú thật thì em đi để “vô tình” gặp anh đó 🙈"},
+{name:"Buổi hẹn đầu tiên",icon:"☕",type:"choice",q:"Buổi hẹn đầu tiên của tụi mình đi đâu?",options:["Đi xem phim","Đi cà phê","Đi ăn lẩu","Đi dạo hồ"],answer:1,memory:"Ngay sau khi anh đi du lịch Ninh Bình về, anh hẹn em một buổi cà phê. Nguyên một tuần đó em háo hức vô cùnggg ☕💕"},
+{name:"Bài hát của tụi mình",icon:"🎧",type:"choice",q:"Bài hát nào làm em nhớ tới anh?",options:["Perfect","No One Noticed","Lover","Until I Found You"],answer:1,memory:"Em đã nghe nguyên bài đó suốt chuyến xe buýt từ Hà Nội về tới nhà anh. Cảm giác háo hức, bồn chồn và một chút lo lắng 🚌🎶"},
+{name:"Chuyến đi mơ ước",icon:"🗼",type:"choice",q:"Nếu được đi du lịch cùng anh, em muốn đi đâu nhất?",options:["Tokyo","Seoul","Paris","Bali"],answer:2,memory:"Em từng kể với anh rằng đó là nơi hồi bé em đã rất mong được đi “honeymoon” cùng chồng iu 🥐💍"},
+{name:"Biệt danh",icon:"🐻",type:"choice",q:"Em hay gọi anh bằng biệt danh gì?",options:["Thúi","Gwansik","Babi","Chồng"],answer:"all",memory:"Cả 4 đáp án đều đúng hết nha, chọn cái nào cũng là anh 😝"},
+{part:"Phần 2 · Gõ đáp án",name:"Ngày yêu nhau",icon:"💞",type:"text",q:"Ngày tụi mình chính thức yêu nhau là ngày nào? (ngày/tháng/năm)",answers:["3/9/2026","03/09/2026","3/09/2026","03/9/2026"],memory:"3/9/2026, ngày bắt đầu của Thúi & Quế 💗"},
+{name:"Tin nhắn đầu tiên",icon:"💬",type:"text",q:"Tin nhắn đầu tiên em gửi anh là gì?",answers:["a tự nguyện đấy à","anh tự nguyện đấy à","a tu nguyen day a =))"],memory:"“a tự nguyện đấy à =))” 😆"},
+{name:"Trà sữa của em",icon:"🧋",type:"text",q:"Em uống trà sữa thường gọi vị gì?",answers:["okinawa kim cương đen","okinawa kim cuong den","okinawa"],memory:"Okinawa kim cương đen, nhớ để lần sau mua cho em nha 🧋"},
+{name:"Bộ phim đầu tiên",icon:"🎬",type:"text",q:"Tên phim đầu tiên tụi mình xem cùng nhau?",answers:["shinosuke","shinnosuke","shin","shin cậu bé bút chì","cậu bé bút chì"],memory:"Shinosuke, bộ phim đầu tiên của tụi mình 🖍️"},
+{name:"Món quà đầu tiên",icon:"🎁",type:"text",q:"Món quà đầu tiên anh tặng em là gì?",answers:["bình nước màu hồng","bình nước hồng","bình nước màu hằm","bình nước"],memory:"Chiếc bình nước màu hồng, em vẫn giữ nè 💧"},
+{name:"Sinh nhật em",icon:"🎂",type:"text",q:"Sinh nhật em là ngày mấy? (ngày/tháng/năm)",answers:["12/09/2007","12/9/2007","12/09","12/9"],memory:"12/09/2007, ngày nhớ phải chuẩn bị quà đó nha 🎂"}
+],
+letter:"Gửi Thành Vinh của em,\n\nAnh đã từng nói muốn chăm sóc em, lo cho cuộc sống của em. Đúng như vậy, trong 3 tháng qua, một khoảng thời gian chưa quá dài nhưng đã đủ để anh cho em nhận thấy rằng anh không nói cho vui, mà anh đã thật sự làm được như thế. Đến giờ, khi em viết những dòng này, em thực sự rất xúc động. Em không biết nói như thế nào mới diễn tả được sự cảm kích của em dành cho anh. Em rất hạnh phúc khi được yêu như thế.\n\nAnh là người mà em luôn muốn ở cạnh bên, là người mà em muốn đi cùng thật lâu, cùng xây ngôi nhà và cùng nhau sinh những đứa con thật đáng yêu mang dáng dấp hai đứa. Đã không biết bao đêm, em thầm mơ, thầm nhớ về những tương lai sau này của hai đứa khi cùng chung sống với nhau.\n\nEm hiểu rõ con đường phía trước sẽ chẳng thể mãi trải đầy hoa hồng và lãng mạn. Ngày tháng rồi sẽ có những lúc mệt mỏi, những lúc bất đồng quan điểm, và có vô vàn những chuyện vụn vặt khiến ta mủi lòng. Thế nhưng em chưa bao giờ nghĩ tới chuyện quay lưng hay rời đi. Sự yêu thương em dành cho anh đã khiến em luôn cam lòng kiên nhẫn và trân trọng anh.\n\nEm muốn cùng anh viết lên một hành trình thật dài. Không chỉ cùng nhau đi tới những phương trời mới, cùng nhau ngắm nhìn những khoảng trời xa xôi, mà còn là những ngày bình dị nhất. Sáng sớm thức dậy, mở mắt ra, điều em thấy đầu tiên chính là anh; khi đêm về nhắm mắt kết thúc một ngày, vẫn là anh. Đối với em, đó chính là hạnh phúc. Đơn giản như thế, nhưng mỗi khi nghĩ tới em đều thấy ấm áp trong lòng.\n\nCuối cùng, em cảm ơn anh đã đồng hành cùng em trong khoảng thời gian vừa qua. Mong cho chúng ta sau này thật nhiều hạnh phúc và niềm vui.\n\nMãi mãi yêuu anhhh 💗\nQuế của anh 🎀",
+vouchers:["1 lần được chọn quán ăn","1 ly trà sữa em bao","1 buổi xem phim cùng nhau","1 lần thắng mọi cuộc cãi nhau"]
+};
+const TEASE=["Quên rồi hả? Trừ điểm yêu thương 😤","Sai rồi nha, nghĩ kỹ lại coi 🙄","Anh có thương em không vậy? 😢","Gần đúng… mà vẫn sai 🤭"];
+const KEY="queVinhLand-v1";let S={done:[],love:100,used:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const norm=s=>s.toLowerCase().replace(/đ/g,"d").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
+const EM="🎀💕🌸🍓💗🐰✨🧁💖🌷🍬🎈".split(/(?:)/u);
+$("fx").innerHTML=Array.from({length:18},(_,k)=>`<span style="left:${Math.random()*96}%;font-size:${18+Math.random()*22}px;animation-duration:${9+Math.random()*10}s;animation-delay:-${Math.random()*18}s"><i>${EM[k%EM.length]}</i></span>`).join("");
+const d=Math.max(0,Math.floor((Date.now()-new Date(CONFIG.startDate))/864e5));
+$("days").textContent=`Tụi mình đã bên nhau ${d} ngày 💞`;
+function show(id){["start","map","end"].forEach(x=>$(x).classList.toggle("hide",x!==id));scrollTo(0,0)}
+function setLove(){$("lp").style.width=S.love+"%";$("lpn").textContent=S.love}
+function renderMap(){
+setLove();const next=S.done.length;let h="",open=false;
+CONFIG.stops.forEach((s,i)=>{
+if(s.part){if(open)h+="</div>";h+=`<p class="sec">${s.part}</p><div class="path">`;open=true}
+const st=S.done.includes(i)?"done":i===next?"now":"";
+h+=`<button class="stop ${st}" data-i="${i}" ${i>next?"disabled":""}><span class="ic">${i>next?"🔒":s.icon}</span><span>${s.name}<small>${st==="done"?"Đã mở khóa":i===next?"Chặng tiếp theo":"Chưa mở"}</small></span></button>`});
+$("path").innerHTML=h+"</div>";
+$("path").querySelectorAll(".stop").forEach(b=>b.onclick=()=>openStop(+b.dataset.i));
+}
+function close(){$("modal").classList.remove("open")}
+const memo=s=>`<div class="memo"><div class="ph">${s.icon}</div><p>${s.memory}</p></div>`;
+function openStop(i){
+const s=CONFIG.stops[i],sh=$("sheet");$("modal").classList.add("open");
+if(S.done.includes(i)){sh.innerHTML=`<h2>${s.icon} ${s.name}</h2>${memo(s)}<button id="ok">Đóng</button>`;$("ok").onclick=close;return}
+const body=s.type==="choice"?`<div class="opts">${s.options.map((o,k)=>`<button data-k="${k}">${o}</button>`).join("")}</div>`:`<input id="ans" placeholder="Gõ câu trả lời…" autocomplete="off"><button id="send">Trả lời</button>`;
+sh.innerHTML=`<h2>${s.icon} ${s.name}</h2><p>${s.q}</p>${body}<p class="msg" id="msg"></p><button class="ghost" id="x">Để sau</button>`;
+$("x").onclick=close;
+const check=ok=>{
+if(ok){S.done.push(i);save();const last=S.done.length===CONFIG.stops.length;
+sh.innerHTML=`<h2>Đúng rồi! 🥰</h2>${memo(s)}<button id="nx">${last?"Về đích 🎉":"Tiếp tục"}</button>`;
+$("nx").onclick=()=>{close();last?renderEnd():renderMap()}}
+else{S.love=Math.max(10,S.love-10);save();setLove();const m=$("msg");m.textContent=TEASE[Math.floor(Math.random()*TEASE.length)];sh.classList.remove("shake");void sh.offsetWidth;sh.classList.add("shake")}};
+sh.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>check(s.answer==="all"||+b.dataset.k===s.answer));
+if(s.type==="text"){const go=()=>check(s.answers.some(a=>norm(a)===norm($("ans").value)));$("send").onclick=go;$("ans").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)go()};$("ans").focus()}
+}
+function renderEnd(){
+show("end");$("score").textContent=`Điểm yêu thương còn lại: ${S.love}/100 💗`;$("letter").textContent=CONFIG.letter;
+$("vouchers").innerHTML=CONFIG.vouchers.map((v,k)=>`<button class="v ${S.used.includes(k)?"used":""}" data-v="${k}">🎟️ ${v}</button>`).join("");
+$("vouchers").querySelectorAll(".v").forEach(b=>b.onclick=()=>{const k=+b.dataset.v;if(S.used.includes(k))return;S.used.push(k);save();b.classList.add("used")});
+}
+$("go").onclick=()=>{S.done.length===CONFIG.stops.length?renderEnd():(show("map"),renderMap())};
+$("back").onclick=()=>{show("map");renderMap()};
+$("reset").onclick=()=>{S={done:[],love:100,used:[]};save();renderMap()};
+$("modal").onclick=e=>{if(e.target.id==="modal")close()};
+</script>
+</body>
+</html>
